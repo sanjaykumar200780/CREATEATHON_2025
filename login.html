@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - QuizTime</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: #e9eef7;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+    
+}
+.login-container {
+    background: #ffffff;
+    width: 360px;
+    height:300px; 
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease;
+}
+        .box {
+            margin: auto;
+            width: 250px;
+        }
+        button{
+            width:50%;
+            margin: 5px 0;
+            padding: 8px;
+            background-color: rgb(35, 163, 232);
+
+        }
+        input {
+            width: 80%;
+            margin: 5px 0;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <center><h2>Login to QuizTime</h2></center>
+        <form onsubmit="return validateLogin()">
+            Username:<center><input type="text" id="username" placeholder="Enter Username" required></center>
+            Password:<center><input type="password" id="password" placeholder="Enter Password" required></center>
+            <br>
+            <center><button type="submit">Login</button></center>
+        </form>
+        <p id="error" style="color: red;"></p>
+    </div>
+
+    <script>
+        function validateLogin() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            if (user === "admin" && pass === "1234") {
+                window.location.href = "StartUp.html";
+                return false;
+            } else {
+                document.getElementById("error").innerText = "Invalid Credentials!";
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
